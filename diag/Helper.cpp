@@ -802,7 +802,9 @@ static int connect_to_trm()
 			socket_error = connect(socket_fd, (struct sockaddr *) &trm_address, sizeof(struct sockaddr_in));
 			if (socket_error == ECONNREFUSED  && retry_count > 0) 
 			{
-				DIAG_WARN(("TRM Server is not started...retry to connect \r\n" , __FUNCTION__, __LINE__));
+				//CID 128580: Extra argument to printf format specifier (PRINTF_ARGS)
+				//CID 31858: Printf arg count mismatch (PW.TOO_MANY_PRINTF_ARGS)
+				DIAG_WARN(("%s:%d: TRM Server is not started...retry to connect \r\n", __FUNCTION__, __LINE__));
 				sleep(2);
 				retry_count--;
 			}

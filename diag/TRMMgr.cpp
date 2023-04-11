@@ -224,34 +224,9 @@ static IARM_Result_t _GetTRMDiagInfo(void *arg)
 
         }                             
         break;
-   
-        case TRMMgr_MSG_TYPE_GET_TUNER_CONFLICTS:
-        {
-            DIAG_WARN(("%s : GET_TUNER_CONFLICTS  \r\n",__FUNCTION__));
-            
-            if(ret)
-            {
-                infoParam->bufLen  = length;
-                safec_rc = memcpy_s(infoParam->buf, sizeof(infoParam->buf), responseMsg, length);
-                if(safec_rc != EOK)
-                {
-                  ERR_CHK(safec_rc);
-                  infoParam->retCode = TRMMgr_ERR_FAILED;
-                  infoParam->bufLen  = 0;
-                }
 
-
-                DIAG_TRACE(("%s() Length of TRM Message is %d \r\n",__FUNCTION__,length));
-                
-            }
-            else
-            {
-                infoParam->retCode = TRMMgr_ERR_FAILED;
-                DIAG_WARN(("Failed to Get Diag Info  for GET_TUNER_CONFLICTS \r\n"));
-            }  
-        }                             
-        break;
-
+        //CID 18655: Logically dead code (DEADCODE)
+        
         case TRMMgr_MSG_TYPE_GET_TRM_VERSION:
         {
             DIAG_WARN(("%s : GET_TRM_VERSION  \r\n",__FUNCTION__));
